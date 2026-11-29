@@ -62,7 +62,7 @@ const questions = entries.map((entry) => ({
     </section>
 
     {questions.map(({ data, bodyHtml }, index) => (
-      <article class="about-card post-card question-card" aria-labelledby={`question-${index}`}>
+      <article class="about-card post-card question-card" data-question-card aria-labelledby={`question-${index}`}>
         <header class="post-card-header">
           <h2 id={`question-${index}`}>{data.title}</h2>
           <time datetime={new Date(data.date).toISOString()}>
@@ -81,6 +81,8 @@ const questions = entries.map((entry) => ({
       </article>
     ))}
 
+    <button class="load-more-posts" type="button" data-load-more hidden>Load more</button>
+    <div class="posts-load-sentinel" data-load-sentinel aria-hidden="true" hidden></div>
     {!questions.length && <p class="about-card empty-answers">No answers yet. Check back soon!</p>}
     <footer class="site-copyright about-copyright">
       <span>&copy; 2026 Bigthyblues. </span><span>All rights reserved</span>
@@ -88,6 +90,39 @@ const questions = entries.map((entry) => ({
   </main>
 
   <script>
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-question-card]")];
+    const loadMore = document.querySelector<HTMLButtonElement>("[data-load-more]");
+    const sentinel = document.querySelector<HTMLElement>("[data-load-sentinel]");
+    const batchSize = 8;
+    let visibleCount = 0;
+
+    const observer = "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) revealMore();
+        }, { rootMargin: "500px 0px" })
+      : null;
+
+    function revealMore() {
+      const nextCount = Math.min(visibleCount + batchSize, cards.length);
+      cards.slice(visibleCount, nextCount).forEach((card) => { card.hidden = false; });
+      visibleCount = nextCount;
+
+      const remaining = cards.length - visibleCount;
+      if (loadMore) {
+        loadMore.hidden = remaining === 0;
+        loadMore.textContent = `Load more (${remaining})`;
+      }
+      if (sentinel && observer) {
+        observer.unobserve(sentinel);
+        sentinel.hidden = remaining === 0;
+        if (remaining > 0) observer.observe(sentinel);
+      }
+    }
+
+    cards.slice(batchSize).forEach((card) => { card.hidden = true; });
+    loadMore?.addEventListener("click", revealMore);
+    revealMore();
+
     const menu = document.querySelector("[data-mobile-menu]");
     const toggle = document.querySelector("[data-mobile-menu-toggle]");
 

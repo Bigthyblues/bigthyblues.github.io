@@ -227,6 +227,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/fanart/bafkreiff7p4jbhwsj3fvahu7xtlot4265f4cd5eaykn75fkj7wjswgghsm.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreifhfpxgnyge6wgxgdtws5uhncl7paptu2t3ygdprck6zewf3a6kem.png.webp",
   "/img/thumbs/gallery/fanart/bafkreifs3atghlnououmcke3qtjly3gq2xi2ga66u32xu7xpgddkbo4nxa.jpg.webp",
+  "/img/thumbs/gallery/fanart/bafkreig7dpqygs2z2e46gariyce7dhmpxzttmkoco4xazjs654bgalysla.png.webp",
   "/img/thumbs/gallery/fanart/bafkreigedrsyfgevugqnj2qdu74ubkiwslqog4iglpeehmjlkj7pjvlqpa.png.webp",
   "/img/thumbs/gallery/fanart/bafkreighmwv5wnz33kqn37mi7o3puc3hyoosw6n5p5shjvlmejv264ry4q.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreigmgobrh76r5mjlax7orcn6c6ijthmbo4q3ba2rtghycbfoek55qa.jpg.webp",
@@ -1132,4 +1133,4 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/webicon.gif.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "mx0okzfj";
+export const galleryThumbnailVersion = "mx24lmp0";
