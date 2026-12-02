@@ -103,6 +103,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/blockyshow.png.webp",
   "/img/thumbs/gallery/blockyshow2.png.webp",
   "/img/thumbs/gallery/bluesradio.png.webp",
+  "/img/thumbs/gallery/decemberwalk.png.webp",
   "/img/thumbs/gallery/dexdoodle.png.webp",
   "/img/thumbs/gallery/doggietunes.png.webp",
   "/img/thumbs/gallery/fakeboss.png.webp",
@@ -1133,4 +1134,4 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/webicon.gif.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "mx24lmp0";
+export const galleryThumbnailVersion = "mx5yw0og";
