@@ -380,6 +380,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/halloween26.png.webp",
   "/img/thumbs/gallery/hangfox.png.webp",
   "/img/thumbs/gallery/hugging.png.webp",
+  "/img/thumbs/gallery/huggingfox.png.webp",
   "/img/thumbs/gallery/imported/2023-11-05-0146-don-t-worry-buddy-i-will-come-and-erase-the-hole-403182.jpg.webp",
   "/img/thumbs/gallery/imported/2023-11-05-0146-don-t-worry-buddy-i-will-come-and-erase-the-hole-403182.png.webp",
   "/img/thumbs/gallery/imported/2023-11-12-0306-he-is-really-a-marathon-master-939076.jpg.webp",
@@ -1136,4 +1137,4 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/winterwoof.png.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "mxc68zlx";
+export const galleryThumbnailVersion = "mxc6nack";
