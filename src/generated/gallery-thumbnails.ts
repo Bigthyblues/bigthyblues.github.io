@@ -1133,6 +1133,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/vacation.png.webp",
   "/img/thumbs/gallery/verdestyles.png.webp",
   "/img/thumbs/gallery/webicon.gif.webp",
+  "/img/thumbs/gallery/winterwoof.png.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "mx7wksd3";
+export const galleryThumbnailVersion = "mxc68zlx";
