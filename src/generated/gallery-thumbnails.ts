@@ -1112,8 +1112,10 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/imported/review-2026-06-13-0256-trying-to-draw-my-ocs-in-2channel-s-aa-cats-art-style-417440.png.webp",
   "/img/thumbs/gallery/imported/runningfor.png.webp",
   "/img/thumbs/gallery/imported/vaporwavesky.png.webp",
+  "/img/thumbs/gallery/jollytie.png.webp",
   "/img/thumbs/gallery/mandg.png.webp",
   "/img/thumbs/gallery/meltingblues.png.webp",
+  "/img/thumbs/gallery/mixedoutfit.png.webp",
   "/img/thumbs/gallery/musicsharing.png.webp",
   "/img/thumbs/gallery/musictogether.png.webp",
   "/img/thumbs/gallery/musicwoof.png.webp",
@@ -1137,4 +1139,4 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/winterwoof.png.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "mxc6nack";
+export const galleryThumbnailVersion = "mxgi6wmb";
