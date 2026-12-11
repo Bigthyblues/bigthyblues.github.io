@@ -6,7 +6,7 @@ type: "image"
 date: 2026-07-01T00:15:00+08:00
 image: "/img/gallery/Graduated.png"
 excerpt: "The Graduation Group Photo with lots of friends"
-draft: false
+draft: true
 ---
 
 Three years have passed since I became a true artist, and now I've officially graduated!

@@ -9,7 +9,7 @@ excerpt: "Happy birthday Blues!"
 fanartSourceUrl: "https://bsky.app/profile/kiwifruitdev.com/post/3miebnp2gjk2h"
 fanartArtist: "@kiwifruitdev"
 fanartArtistUrl: "https://bsky.app/profile/kiwifruitdev.com/post/3miebnp2gjk2h"
-draft: false
+draft: true
 ---
 
 Fanart by @kiwifruitdev.
