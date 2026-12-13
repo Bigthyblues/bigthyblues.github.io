@@ -136,6 +136,7 @@ for (const post of mediaPosts) {
 const characters = [...characterMap.entries()]
   .map(([key, label]) => ({ key, label, count: characterCounts.get(key) ?? 0 }))
   .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+characters.push({ key: "other", label: "Other", count: 0 });
 const years = [...new Set(mediaPosts.map((post) => post.year))].sort((a, b) => Number(b) - Number(a));
 const months = [...new Set(mediaPosts.map((post) => post.month))]
   .sort((a, b) => Number(b) - Number(a))
