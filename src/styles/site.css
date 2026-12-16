@@ -996,6 +996,42 @@ body:has(.not-found-shell) {
   }
 }
 
+/* Custom inline emojis (:shortcode:) */
+
+img.md-emoji,
+.post-body img.md-emoji,
+.about-copy img.md-emoji,
+.editor-preview img.md-emoji,
+.body-preview img.md-emoji {
+  display: inline-block;
+  width: auto;
+  height: 48px;
+  max-width: 48px;
+  max-height: 48px;
+  margin: 0 0.08em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  vertical-align: middle;
+  object-fit: contain;
+  cursor: default;
+  user-select: all;
+}
+
+.md-emoji-only img.md-emoji,
+.post-body .md-emoji-only img.md-emoji,
+.about-copy .md-emoji-only img.md-emoji,
+.editor-preview .md-emoji-only img.md-emoji,
+.body-preview .md-emoji-only img.md-emoji {
+  height: 128px;
+  max-width: 128px;
+  max-height: 128px;
+  margin: 0.1em 0.14em;
+  vertical-align: middle;
+}
+
+.md-emoji-only { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
 /* About Ask Box (Ziscus submit form) */
 
 .visually-hidden {

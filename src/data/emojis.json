@@ -1,0 +1,42 @@
+[
+  {
+    "name": "blues_happy",
+    "src": "/img/emojis/blues_happy.png",
+    "category": "Blues"
+  },
+  {
+    "name": "blues_woof",
+    "src": "/img/emojis/blues_woof.png",
+    "category": "Blues"
+  },
+  {
+    "name": "blues_adjust",
+    "src": "/img/emojis/blues_adjust.png",
+    "category": "Blues"
+  },
+  {
+    "name": "blues_speechless",
+    "src": "/img/emojis/blues_speechless.png",
+    "category": "Blues"
+  },
+  {
+    "name": "blues_music",
+    "src": "/img/emojis/blues_music.png",
+    "category": "Blues"
+  },
+  {
+    "name": "blues_angry",
+    "src": "/img/emojis/blues_angry.png",
+    "category": "Blues"
+  },
+  {
+    "name": "blues_sad",
+    "src": "/img/emojis/blues_sad.png",
+    "category": "Blues"
+  },
+  {
+    "name": "blues_shocked",
+    "src": "/img/emojis/blues_shocked.png",
+    "category": "Blues"
+  }
+]

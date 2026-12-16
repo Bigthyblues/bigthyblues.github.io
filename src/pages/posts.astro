@@ -675,7 +675,7 @@ const types = ["image", "video", "text", "fanart"];
         return;
       }
 
-      const clickedImage = target.closest(".post-media img, .post-body img");
+      const clickedImage = target.closest(".post-media img, .post-body img:not(.md-emoji)");
       if (clickedImage instanceof HTMLImageElement) {
         openLightbox(clickedImage);
         return;

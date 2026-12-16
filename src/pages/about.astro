@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import aboutRaw from "../content/about/about.md?raw";
 import bluesAvatar from "../content/about/image/blues ava.png";
+import { isEmojiOnlyText, replaceEmojisInHtml } from "../lib/emojis";
 
 type Section = {
   title: string;
@@ -49,6 +50,7 @@ const renderInline = (value: string) => {
   html = html.replace(/\[del\]([\s\S]*?)\[\/del\]/g, "<del>$1</del>");
   html = html.replace(/\[box\]([\s\S]*?)\[\/box\]/g, '<span class="md-box">$1</span>');
   html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>');
+  html = replaceEmojisInHtml(html);
   return html;
 };
 
@@ -94,7 +96,9 @@ const renderBlock = (block: string) => {
     }
   }
 
-  return `<p>${renderInline(lines.join(" "))}</p>`;
+  const joined = lines.join(" ");
+  const paragraphClass = isEmojiOnlyText(joined) ? ' class="md-emoji-only"' : "";
+  return `<p${paragraphClass}>${renderInline(joined)}</p>`;
 };
 
 const isCodeBlock = (block: string) => /^\s*(`{3,}|~{3,})/.test(block);

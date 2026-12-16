@@ -16,7 +16,6 @@
     "predev": "node tools/generate-gallery-thumbnails.mjs",
     "prebuild": "node tools/generate-gallery-thumbnails.mjs",
     "prepreview": "node tools/generate-gallery-thumbnails.mjs",
-    "manage:posts": "node tools/post-manager.mjs",
     "ziscus:deploy": "wrangler deploy --config ziscus/wrangler.toml",
     "ziscus:dashboard": "ziscus dashboard",
     "ziscus:ai-mod": "ziscus ai-mod enable --wrangler ziscus/wrangler.toml"

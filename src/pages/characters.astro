@@ -1,6 +1,7 @@
 ﻿---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import charactersOverviewRaw from "../content/characters/overview.md?raw";
+import { isEmojiOnlyText, replaceEmojisInHtml } from "../lib/emojis";
 
 const profileModules = import.meta.glob("../content/characters/profiles/**/*.md", { eager: true, query: "?raw", import: "default" });
 const introductionCodeModules = import.meta.glob("../content/characters/Introductions code/*", { eager: true, query: "?raw", import: "default" });
@@ -69,6 +70,7 @@ const renderInline = (value: string) => {
   html = html.replace(/\*(.*?)\*/g, "<em>$1</em>");
   html = html.replace(/`(.*?)`/g, "<code>$1</code>");
   html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2">$1</a>');
+  html = replaceEmojisInHtml(html);
   return html;
 };
 
@@ -86,7 +88,9 @@ const renderMarkdown = (markdown: string) =>
       if (lines.every((line) => line.startsWith("- "))) {
         return `<ul>${lines.map((line) => `<li>${renderInline(line.slice(2))}</li>`).join("")}</ul>`;
       }
-      return `<p>${renderInline(lines.join(" "))}</p>`;
+      const joined = lines.join(" ");
+      const paragraphClass = isEmojiOnlyText(joined) ? ' class="md-emoji-only"' : "";
+      return `<p${paragraphClass}>${renderInline(joined)}</p>`;
     })
     .filter(Boolean)
     .join("");
