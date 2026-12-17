@@ -1032,6 +1032,27 @@ img.md-emoji,
 
 .md-emoji-only { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 
+/* Unicode replacements stay inline at text size and have a little transparent breathing room. */
+img.md-emoji.md-unicode-emoji,
+.post-body img.md-emoji.md-unicode-emoji,
+.about-copy img.md-emoji.md-unicode-emoji,
+.editor-preview img.md-emoji.md-unicode-emoji,
+.body-preview img.md-emoji.md-unicode-emoji,
+.md-emoji-only img.md-emoji.md-unicode-emoji,
+.post-body .md-emoji-only img.md-emoji.md-unicode-emoji,
+.about-copy .md-emoji-only img.md-emoji.md-unicode-emoji {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 1.12em;
+  height: 1.12em;
+  max-width: 1.12em;
+  max-height: 1.12em;
+  margin: 0 -0.06em;
+  padding: 0.08em;
+  vertical-align: -0.16em;
+  object-fit: contain;
+}
+
 /* About Ask Box (Ziscus submit form) */
 
 .visually-hidden {

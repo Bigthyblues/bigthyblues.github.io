@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { galleryThumbnails, galleryThumbnailVersion } from "../generated/gallery-thumbnails";
 
 import { escapeHtml, renderPostBody } from "../lib/post-markdown";
+import { replaceUnicodeEmojisInHtml } from "../lib/site-emojis";
 
 const stripFanartCreditLines = (markdown: string) =>
   markdown
@@ -119,6 +120,7 @@ const posts = (await getCollection("posts", (entry) => Boolean(entry.data?.date)
 
     return {
       title: post.data.title,
+      titleHtml: replaceUnicodeEmojisInHtml(escapeHtml(post.data.title)),
       author: formatAuthor(post.data.author),
       characterList,
       characterKeys,
@@ -272,7 +274,7 @@ const types = ["image", "video", "text", "fanart"];
           data-month={post.month}
         >
           <header class="post-card-header">
-            <h1>{post.title}</h1>
+            <h1 set:html={post.titleHtml} />
             <time datetime={post.dateISO} data-local-time>{post.dateLabel}</time>
             <p class="post-character-line">{post.characterLabel}</p>
           </header>

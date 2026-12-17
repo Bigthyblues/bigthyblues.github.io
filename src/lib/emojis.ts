@@ -81,12 +81,8 @@ export function createUnicodeEmojiMap(assets: ReadonlyMap<string, CustomEmoji> =
   return new Map(assets);
 }
 
-export function renderEmojiImg(emoji: CustomEmoji, alt = `:${emoji.name}:`): string {
-  const shortcode = `:${emoji.name}:`;
-  const title = emoji.label && emoji.label !== emoji.name
-    ? `${shortcode} (${emoji.label})`
-    : shortcode;
-  return `<img class="md-emoji" src="${escapeHtml(emoji.src)}" alt="${escapeHtml(alt)}" title="${escapeHtml(title)}" data-emoji="${escapeHtml(emoji.name)}" loading="lazy" decoding="async" draggable="false" />`;
+export function renderEmojiImg(emoji: CustomEmoji, alt = `:${emoji.name}:`, className = "md-emoji"): string {
+  return `<img class="${escapeHtml(className)}" src="${escapeHtml(emoji.src)}" alt="${escapeHtml(alt)}" data-emoji="${escapeHtml(emoji.name)}" loading="lazy" decoding="async" draggable="false" />`;
 }
 
 export function isEmojiOnlyText(text: string, emojis: EmojiLookup = defaultCustomEmojis, unicodeAssets: ReadonlyMap<string, CustomEmoji> = new Map()): boolean {
@@ -133,7 +129,7 @@ export function replaceEmojisInHtml(html: string, emojis: EmojiLookup = defaultC
       }) : part;
       if (unicodeMap.size) rendered = rendered.replace(unicodePattern, (unicode) => {
         const emoji = unicodeMap.get(unicode);
-        return emoji ? renderEmojiImg(emoji, unicode) : unicode;
+        return emoji ? renderEmojiImg(emoji, unicode, "md-emoji md-unicode-emoji") : unicode;
       });
       return rendered;
     })

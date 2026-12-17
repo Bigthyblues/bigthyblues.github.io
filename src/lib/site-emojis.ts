@@ -7,9 +7,7 @@ import {
   type EmojiLookup
 } from "./emojis.ts";
 
-const unicodeEmojiAssets = typeof import.meta.glob === "function"
-  ? import.meta.glob<string>("../assets/emojis/unicode/*.{png,webp,gif}", { eager: true, query: "?url", import: "default" })
-  : {};
+const unicodeEmojiAssets = import.meta.glob<string>("../assets/emojis/unicode/*.{png,webp,gif}", { eager: true, query: "?url", import: "default" });
 
 const unicodeEmojiMap = new Map<string, CustomEmoji>();
 for (const [assetPath, src] of Object.entries(unicodeEmojiAssets)) {
@@ -28,6 +26,10 @@ for (const [assetPath, src] of Object.entries(unicodeEmojiAssets)) {
 
 export function replaceEmojisInHtml(html: string, emojis: EmojiLookup = defaultCustomEmojis): string {
   return replaceEmojisInHtmlBase(html, emojis, unicodeEmojiMap);
+}
+
+export function replaceUnicodeEmojisInHtml(html: string): string {
+  return replaceEmojisInHtmlBase(html, [], unicodeEmojiMap);
 }
 
 export function isEmojiOnlyText(text: string, emojis: EmojiLookup = defaultCustomEmojis): boolean {

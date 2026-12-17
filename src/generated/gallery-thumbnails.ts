@@ -180,6 +180,8 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/fanart/HROS5IzXYAIxC8G.jpg.webp",
   "/img/thumbs/gallery/fanart/HSPc0pjXAAAdOkc.jpg.webp",
   "/img/thumbs/gallery/fanart/HTesjB_b0AAaiF_.png.webp",
+  "/img/thumbs/gallery/fanart/HZq-mpaXsAAoV20.jpg.webp",
+  "/img/thumbs/gallery/fanart/HZq-mpbW4AAFZAU.jpg.webp",
   "/img/thumbs/gallery/fanart/I7T3vKhe17j1hXQ9rKSXrJTtdxYr4VfrcAUJN4nPgp458LqhKzEhJQEq6IX1.png.webp",
   "/img/thumbs/gallery/fanart/JMvIn1v4oDUIvw9HYyPxxHuHSGb9fi89JkmQh94ex9wTJ5R9Suac53jSNrnk.png.webp",
   "/img/thumbs/gallery/fanart/LA1Vpo7AuMebDVXDZpYkVYKBQCqcHTzO3abJDjVcBph3LthwmhGN5R2nkGe8.jpeg.webp",
@@ -1143,4 +1145,4 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/winterwoof.png.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "mxr1h6zd";
+export const galleryThumbnailVersion = "mxryvyyc";
