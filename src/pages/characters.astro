@@ -1,7 +1,7 @@
 ﻿---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import charactersOverviewRaw from "../content/characters/overview.md?raw";
-import { isEmojiOnlyText, replaceEmojisInHtml } from "../lib/emojis";
+import { isEmojiOnlyText, replaceEmojisInHtml } from "../lib/site-emojis";
 
 const profileModules = import.meta.glob("../content/characters/profiles/**/*.md", { eager: true, query: "?raw", import: "default" });
 const introductionCodeModules = import.meta.glob("../content/characters/Introductions code/*", { eager: true, query: "?raw", import: "default" });

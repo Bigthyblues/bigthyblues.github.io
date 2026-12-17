@@ -23,6 +23,7 @@
   "dependencies": {
     "@astrojs/check": "^0.9.4",
     "astro": "^5.0.0",
+    "emoji-regex": "^10.6.0",
     "typescript": "^5.5.0"
   },
   "devDependencies": {

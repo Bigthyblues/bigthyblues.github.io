@@ -1,4 +1,5 @@
 import rawEmojis from "../data/emojis.json" with { type: "json" };
+import emojiRegex from "emoji-regex";
 
 export type CustomEmoji = {
   name: string;
@@ -76,20 +77,28 @@ export function createEmojiMap(emojis: EmojiLookup = defaultCustomEmojis): Reado
   return map;
 }
 
-export function renderEmojiImg(emoji: CustomEmoji): string {
+export function createUnicodeEmojiMap(assets: ReadonlyMap<string, CustomEmoji> = new Map()): ReadonlyMap<string, CustomEmoji> {
+  return new Map(assets);
+}
+
+export function renderEmojiImg(emoji: CustomEmoji, alt = `:${emoji.name}:`): string {
   const shortcode = `:${emoji.name}:`;
   const title = emoji.label && emoji.label !== emoji.name
     ? `${shortcode} (${emoji.label})`
     : shortcode;
-  return `<img class="md-emoji" src="${escapeHtml(emoji.src)}" alt="${escapeHtml(shortcode)}" title="${escapeHtml(title)}" data-emoji="${escapeHtml(emoji.name)}" loading="lazy" decoding="async" draggable="false" />`;
+  return `<img class="md-emoji" src="${escapeHtml(emoji.src)}" alt="${escapeHtml(alt)}" title="${escapeHtml(title)}" data-emoji="${escapeHtml(emoji.name)}" loading="lazy" decoding="async" draggable="false" />`;
 }
 
-export function isEmojiOnlyText(text: string, emojis: EmojiLookup = defaultCustomEmojis): boolean {
+export function isEmojiOnlyText(text: string, emojis: EmojiLookup = defaultCustomEmojis, unicodeAssets: ReadonlyMap<string, CustomEmoji> = new Map()): boolean {
   const trimmed = text.trim();
-  if (!trimmed || !trimmed.includes(":")) return false;
+  if (!trimmed) return false;
   const map = createEmojiMap(emojis);
-  if (!map.size) return false;
-  const tokens = trimmed.split(/\s+/);
+  const unicodeMap = createUnicodeEmojiMap(unicodeAssets);
+  const knownEmojiNames = new Set([...map.keys(), ...Array.from(unicodeMap.values(), (emoji) => emoji.name)]);
+  if (!map.size && !unicodeMap.size) return false;
+  if (!trimmed.includes(":") && !emojiRegex().test(trimmed)) return false;
+  const normalized = trimmed.replace(emojiRegex(), (matched) => unicodeMap.has(matched) ? `:${unicodeMap.get(matched)!.name}:` : matched);
+  const tokens = normalized.split(/\s+/);
   if (!tokens.length || tokens.length > 12) return false;
   let count = 0;
   for (const token of tokens) {
@@ -98,7 +107,7 @@ export function isEmojiOnlyText(text: string, emojis: EmojiLookup = defaultCusto
     let match: RegExpExecArray | null;
     while ((match = pattern.exec(token))) {
       if (match.index !== cursor) return false;
-      if (!map.has(match[1].toLowerCase())) return false;
+      if (!knownEmojiNames.has(match[1].toLowerCase())) return false;
       cursor = match.index + match[0].length;
       count += 1;
       if (count > 12) return false;
@@ -108,19 +117,25 @@ export function isEmojiOnlyText(text: string, emojis: EmojiLookup = defaultCusto
   return count > 0;
 }
 
-export function replaceEmojisInHtml(html: string, emojis: EmojiLookup = defaultCustomEmojis): string {
-  if (!html.includes(":")) return html;
+export function replaceEmojisInHtml(html: string, emojis: EmojiLookup = defaultCustomEmojis, unicodeAssets: ReadonlyMap<string, CustomEmoji> = new Map()): string {
   const map = createEmojiMap(emojis);
-  if (!map.size) return html;
+  const unicodeMap = createUnicodeEmojiMap(unicodeAssets);
+  if (!map.size && !unicodeMap.size) return html;
+  const unicodePattern = emojiRegex();
 
   const parts = html.split(/(<code\b[^>]*>[\s\S]*?<\/code>|<pre\b[^>]*>[\s\S]*?<\/pre>|<[^>]+>)/gi);
   return parts
     .map((part, index) => {
-      if (index % 2 === 1 || !part.includes(":")) return part;
-      return part.replace(EMOJI_SHORTCODE_GLOBAL, (full, rawName: string) => {
+      if (index % 2 === 1) return part;
+      let rendered = part.includes(":") ? part.replace(EMOJI_SHORTCODE_GLOBAL, (full, rawName: string) => {
         const emoji = map.get(rawName.toLowerCase());
         return emoji ? renderEmojiImg(emoji) : full;
+      }) : part;
+      if (unicodeMap.size) rendered = rendered.replace(unicodePattern, (unicode) => {
+        const emoji = unicodeMap.get(unicode);
+        return emoji ? renderEmojiImg(emoji, unicode) : unicode;
       });
+      return rendered;
     })
     .join("");
 }

@@ -1,4 +1,5 @@
-import { createEmojiMap, isEmojiOnlyText, replaceEmojisInHtml } from "./emojis.ts";
+import { createEmojiMap } from "./emojis.ts";
+import { isEmojiOnlyText, replaceEmojisInHtml } from "./site-emojis.ts";
 import type { EmojiLookup } from "./emojis.ts";
 
 export const escapeHtml = (value: string) =>
