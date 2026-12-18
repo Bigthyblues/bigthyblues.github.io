@@ -85,16 +85,12 @@ export function renderEmojiImg(emoji: CustomEmoji, alt = `:${emoji.name}:`, clas
   return `<img class="${escapeHtml(className)}" src="${escapeHtml(emoji.src)}" alt="${escapeHtml(alt)}" data-emoji="${escapeHtml(emoji.name)}" loading="lazy" decoding="async" draggable="false" />`;
 }
 
-export function isEmojiOnlyText(text: string, emojis: EmojiLookup = defaultCustomEmojis, unicodeAssets: ReadonlyMap<string, CustomEmoji> = new Map()): boolean {
+export function isEmojiOnlyText(text: string, emojis: EmojiLookup = defaultCustomEmojis): boolean {
   const trimmed = text.trim();
   if (!trimmed) return false;
   const map = createEmojiMap(emojis);
-  const unicodeMap = createUnicodeEmojiMap(unicodeAssets);
-  const knownEmojiNames = new Set([...map.keys(), ...Array.from(unicodeMap.values(), (emoji) => emoji.name)]);
-  if (!map.size && !unicodeMap.size) return false;
-  if (!trimmed.includes(":") && !emojiRegex().test(trimmed)) return false;
-  const normalized = trimmed.replace(emojiRegex(), (matched) => unicodeMap.has(matched) ? `:${unicodeMap.get(matched)!.name}:` : matched);
-  const tokens = normalized.split(/\s+/);
+  if (!map.size || !trimmed.includes(":")) return false;
+  const tokens = trimmed.split(/\s+/);
   if (!tokens.length || tokens.length > 12) return false;
   let count = 0;
   for (const token of tokens) {
@@ -103,7 +99,7 @@ export function isEmojiOnlyText(text: string, emojis: EmojiLookup = defaultCusto
     let match: RegExpExecArray | null;
     while ((match = pattern.exec(token))) {
       if (match.index !== cursor) return false;
-      if (!knownEmojiNames.has(match[1].toLowerCase())) return false;
+      if (!map.has(match[1].toLowerCase())) return false;
       cursor = match.index + match[0].length;
       count += 1;
       if (count > 12) return false;
