@@ -180,6 +180,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/fanart/HROS5IzXYAIxC8G.jpg.webp",
   "/img/thumbs/gallery/fanart/HSPc0pjXAAAdOkc.jpg.webp",
   "/img/thumbs/gallery/fanart/HTesjB_b0AAaiF_.png.webp",
+  "/img/thumbs/gallery/fanart/HZ8MbdHWYAAnk-D.jpg.webp",
   "/img/thumbs/gallery/fanart/HZq-mpaXsAAoV20.jpg.webp",
   "/img/thumbs/gallery/fanart/HZq-mpbW4AAFZAU.jpg.webp",
   "/img/thumbs/gallery/fanart/I7T3vKhe17j1hXQ9rKSXrJTtdxYr4VfrcAUJN4nPgp458LqhKzEhJQEq6IX1.png.webp",
@@ -1127,6 +1128,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/nightsinging.png.webp",
   "/img/thumbs/gallery/nowatercat.png.webp",
   "/img/thumbs/gallery/packdoodles.png.webp",
+  "/img/thumbs/gallery/plusandminus.png.webp",
   "/img/thumbs/gallery/redandgreen.png.webp",
   "/img/thumbs/gallery/retrogamers.png.webp",
   "/img/thumbs/gallery/seafishing.png.webp",
@@ -1145,4 +1147,4 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/winterwoof.png.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "mxryvyy2.oos";
+export const galleryThumbnailVersion = "mxxnvn13";
