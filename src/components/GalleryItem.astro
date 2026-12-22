@@ -1,0 +1,68 @@
+---
+import type { GalleryMediaItem } from "../lib/posts";
+
+interface Props {
+  item: GalleryMediaItem;
+  initiallyHidden?: boolean;
+}
+
+const { item, initiallyHidden = false } = Astro.props;
+const title = item.displayTitle ?? item.title;
+---
+
+<article
+  class="gallery-item"
+  data-gallery-card
+  hidden={initiallyHidden}
+  data-searchtext={`${title} ${item.excerpt ?? ""} ${item.body} ${item.characterLabel} ${item.fanartArtist ?? ""}`.toLowerCase()}
+  data-characters={item.characterKeys.join("|")}
+  data-type={item.type}
+  data-is-fanart={String(item.type === "fanart")}
+  data-year={item.year}
+  data-month={item.month}
+>
+  <button
+    class="gallery-thumb"
+    type="button"
+    data-open-media
+    data-media-kind={item.mediaKind}
+    data-media-src={item.mediaSrc}
+    data-media-thumb={item.mediaThumb ?? item.mediaSrc}
+    data-media-poster={item.mediaThumb ?? item.image ?? ""}
+    data-media-embed={String(item.isVideoEmbed)}
+    aria-label={`Open ${title}`}
+  >
+    {item.mediaKind === "video" ? (
+      item.mediaThumb ? (
+        <img data-media-src={item.mediaThumb} alt="" loading="lazy" decoding="async" data-image-component="manual" />
+      ) : (
+        <span class="gallery-video-placeholder">video</span>
+      )
+    ) : (
+      <img data-media-src={item.mediaThumb ?? item.image} alt="" loading="lazy" decoding="async" data-image-component="manual" />
+    )}
+    {item.mediaKind === "video" && <span class="gallery-badge gallery-badge-video">video</span>}
+    {item.type === "fanart" && <span class="gallery-badge gallery-badge-fanart">fanart</span>}
+  </button>
+
+  <div class="gallery-caption">
+    {item.type === "fanart" ? (
+      <button
+        class="gallery-title-link"
+        type="button"
+        data-open-fanart
+        data-fanart-title={title}
+        data-fanart-source={item.fanartSourceUrl ?? ""}
+        data-fanart-source-status={item.fanartSourceStatus ?? ""}
+        data-fanart-artist={item.fanartArtist ?? "Unknown artist"}
+        data-fanart-artist-url={item.fanartArtistUrl ?? ""}
+        data-fanart-artist-status={item.fanartArtistStatus ?? ""}
+      >
+        {title}
+      </button>
+    ) : (
+      <h3>{title}</h3>
+    )}
+    <time datetime={item.dateISO} data-local-time>{item.dateLabel}</time>
+  </div>
+</article>

@@ -1,0 +1,70 @@
+---
+export type NavKey = "home" | "about" | "gallery" | "posts" | "questions" | "characters" | "world";
+
+interface Props {
+  current: NavKey;
+  mobileTitle: string;
+  variant?: "content" | "archive";
+  showSearch?: boolean;
+  showMobileFilter?: boolean;
+}
+
+const {
+  current,
+  mobileTitle,
+  variant = "content",
+  showSearch = false,
+  showMobileFilter = false
+} = Astro.props;
+
+const navItems: Array<{ key: NavKey; href: string; label: string }> = [
+  { key: "home", href: "/index.html", label: "Home" },
+  { key: "about", href: "/about.html", label: "About me" },
+  { key: "gallery", href: "/gallery.html", label: "Gallery" },
+  { key: "posts", href: "/posts.html", label: "Posts" },
+  { key: "questions", href: "/questions.html", label: "Questions" },
+  { key: "characters", href: "/characters.html", label: "Characters" },
+  { key: "world", href: "/world.html", label: "World" }
+];
+---
+
+<header class:list={["posts-topbar", variant === "content" && "about-topbar"]}>
+  <a class="site-logo" href="/index.html" aria-label="Bigthyblues home">
+    <img src="/img/webicon.png" alt="" />
+  </a>
+  <h1 class="mobile-page-title">{mobileTitle}</h1>
+  <button
+    class="mobile-menu-toggle"
+    type="button"
+    data-mobile-menu-toggle
+    aria-expanded="false"
+    aria-label="Open navigation"
+  >
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="top-nav" aria-label="Main navigation" data-mobile-menu>
+    {navItems.map((item) => (
+      <a href={item.href} aria-current={current === item.key ? "page" : undefined}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+  {showMobileFilter && (
+    <button
+      class="mobile-filter-toggle"
+      type="button"
+      data-mobile-filter-toggle
+      aria-expanded="false"
+      aria-label="Open filters"
+    >
+      <span class="mobile-filter-icon" aria-hidden="true"></span>
+    </button>
+  )}
+  {showSearch && (
+    <label class="search-box">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input data-search type="search" placeholder="search" autocomplete="off" />
+      <button class="search-clear" type="button" data-search-clear aria-label="Clear search" hidden>X</button>
+    </label>
+  )}
+</header>

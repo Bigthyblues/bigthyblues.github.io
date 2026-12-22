@@ -1,15 +1,22 @@
-﻿---
-import BaseLayout from "../layouts/BaseLayout.astro";
+---
 import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import AskBox from "../components/AskBox.astro";
-import { renderPostBody } from "../lib/post-markdown";
+import { renderPostBody } from "../lib/markdown";
+import "../styles/posts-gallery.css";
+import "../styles/content-pages.css";
 import "../styles/questions.css";
 
-const entries = (await getCollection("questions", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.number - a.data.number);
+const entries = (await getCollection("questions", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.number - a.data.number
+);
+
 const questions = entries.map((entry) => ({
   data: entry.data,
-  bodyHtml: renderPostBody(entry.body)
+  bodyHtml: renderPostBody(entry.body),
+  images: [...new Set([entry.data.image, ...(entry.data.images ?? [])].filter(Boolean) as string[])]
 }));
 ---
 
@@ -18,24 +25,7 @@ const questions = entries.map((entry) => ({
   description="Ask Blues something and explore answers from his little blocky world."
 >
   <main class="about-shell questions-shell">
-    <header class="posts-topbar about-topbar">
-      <a class="site-logo" href="/index.html" aria-label="Bigthyblues home">
-        <img src="/img/webicon.png" alt="" />
-      </a>
-      <h1 class="mobile-page-title">Questions</h1>
-      <button class="mobile-menu-toggle" type="button" data-mobile-menu-toggle aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="top-nav" aria-label="Main navigation" data-mobile-menu>
-        <a href="/index.html">Home</a>
-        <a href="/about.html">About me</a>
-        <a href="/gallery.html">Gallery</a>
-        <a href="/posts.html">Posts</a>
-        <a href="/questions.html" aria-current="page">Questions</a>
-        <a href="/characters.html">Characters</a>
-        <a href="/world.html">World</a>
-      </nav>
-    </header>
+    <SiteHeader current="questions" mobileTitle="Questions" />
 
     <section class="about-card about-text-card" aria-labelledby="questions-title">
       <header class="about-section-header">
@@ -61,7 +51,7 @@ const questions = entries.map((entry) => ({
       </div>
     </section>
 
-    {questions.map(({ data, bodyHtml }, index) => (
+    {questions.map(({ data, bodyHtml, images }, index) => (
       <article class="about-card post-card question-card" data-question-card aria-labelledby={`question-${index}`}>
         <header class="post-card-header">
           <h2 id={`question-${index}`}>{data.title}</h2>
@@ -72,7 +62,7 @@ const questions = entries.map((entry) => ({
         </header>
         <div class="post-copy">
           <div class="post-body" set:html={bodyHtml} />
-          {[...new Set([data.image, ...(data.images || [])].filter(Boolean))].map((image: any) => (
+          {images.map((image) => (
             <figure class="answer-image">
               <img src={image} alt={`Illustration for: ${data.title}`} loading="lazy" />
             </figure>
@@ -84,52 +74,15 @@ const questions = entries.map((entry) => ({
     <button class="load-more-posts" type="button" data-load-more hidden>Load more</button>
     <div class="posts-load-sentinel" data-load-sentinel aria-hidden="true" hidden></div>
     {!questions.length && <p class="about-card empty-answers">No answers yet. Check back soon!</p>}
-    <footer class="site-copyright about-copyright">
-      <span>&copy; 2026 Bigthyblues. </span><span>All rights reserved</span>
-    </footer>
+
+    <SiteFooter />
   </main>
 
   <script>
-    const cards = [...document.querySelectorAll<HTMLElement>("[data-question-card]")];
-    const loadMore = document.querySelector<HTMLButtonElement>("[data-load-more]");
-    const sentinel = document.querySelector<HTMLElement>("[data-load-sentinel]");
-    const batchSize = 8;
-    let visibleCount = 0;
+    import { initMobileMenu } from "../scripts/mobile-menu";
+    import { initQuestionsFeed } from "../scripts/questions-feed";
 
-    const observer = "IntersectionObserver" in window
-      ? new IntersectionObserver((entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) revealMore();
-        }, { rootMargin: "500px 0px" })
-      : null;
-
-    function revealMore() {
-      const nextCount = Math.min(visibleCount + batchSize, cards.length);
-      cards.slice(visibleCount, nextCount).forEach((card) => { card.hidden = false; });
-      visibleCount = nextCount;
-
-      const remaining = cards.length - visibleCount;
-      if (loadMore) {
-        loadMore.hidden = remaining === 0;
-        loadMore.textContent = `Load more (${remaining})`;
-      }
-      if (sentinel && observer) {
-        observer.unobserve(sentinel);
-        sentinel.hidden = remaining === 0;
-        if (remaining > 0) observer.observe(sentinel);
-      }
-    }
-
-    cards.slice(batchSize).forEach((card) => { card.hidden = true; });
-    loadMore?.addEventListener("click", revealMore);
-    revealMore();
-
-    const menu = document.querySelector("[data-mobile-menu]");
-    const toggle = document.querySelector("[data-mobile-menu-toggle]");
-
-    toggle?.addEventListener("click", () => {
-      const isOpen = menu?.classList.toggle("is-open") ?? false;
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-    });
+    initMobileMenu();
+    initQuestionsFeed();
   </script>
 </BaseLayout>

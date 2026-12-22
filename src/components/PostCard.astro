@@ -1,0 +1,71 @@
+---
+import type { PostItem } from "../lib/posts";
+
+interface Props {
+  post: PostItem;
+  initiallyHidden?: boolean;
+}
+
+const { post, initiallyHidden = false } = Astro.props;
+---
+
+<article
+  class="post-card"
+  data-post-card
+  hidden={initiallyHidden}
+  data-title={post.title.toLowerCase()}
+  data-searchtext={`${post.title} ${post.excerpt ?? ""} ${post.body} ${post.characterLabel}`.toLowerCase()}
+  data-characters={post.characterKeys.join("|")}
+  data-type={post.type}
+  data-is-fanart={String(post.type === "fanart")}
+  data-year={post.year}
+  data-month={post.month}
+>
+  <header class="post-card-header">
+    <h1 set:html={post.titleHtml} />
+    <time datetime={post.dateISO} data-local-time>{post.dateLabel}</time>
+    <p class="post-character-line">{post.characterLabel}</p>
+  </header>
+
+  {post.video && (
+    <figure class="post-media post-video">
+      {post.isVideoEmbed ? (
+        <iframe
+          data-media-src={post.video}
+          title={post.title}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      ) : (
+        <video
+          data-media-src={post.video}
+          data-media-poster={post.videoPoster}
+          controls
+          muted
+          playsinline
+          preload="none"
+        ></video>
+      )}
+    </figure>
+  )}
+
+  {!post.video && post.images.map((image) => (
+    <figure class="post-media">
+      <img
+        data-media-src={image.thumb}
+        data-full-src={image.src}
+        data-random-media={image.src === post.image && post.randomImages ? JSON.stringify(post.randomImages) : undefined}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        data-image-component="manual"
+        data-lightbox-image
+      />
+    </figure>
+  ))}
+
+  <div class="post-copy">
+    <div class="post-body" set:html={post.bodyHtml} />
+  </div>
+</article>

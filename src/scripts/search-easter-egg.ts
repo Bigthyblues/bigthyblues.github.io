@@ -15,7 +15,9 @@ export function attachSearchEasterEgg(search: Element | null | undefined, clearB
       event.isComposing ||
       isRedirecting ||
       search.value !== EASTER_EGG_QUERY
-    ) return;
+    ) {
+      return;
+    }
 
     event.preventDefault();
     event.stopPropagation();

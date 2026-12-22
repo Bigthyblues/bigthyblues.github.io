@@ -1,0 +1,91 @@
+---
+import type { FilterFacets } from "../lib/posts";
+
+interface Props {
+  facets: FilterFacets;
+  sections: Array<"character" | "type" | "year" | "month">;
+  headingLevel?: "h2" | "h3";
+  showDisplayOptions?: boolean;
+  includeSidebarClasses?: boolean;
+}
+
+const {
+  facets,
+  sections,
+  headingLevel = "h2",
+  showDisplayOptions = false,
+  includeSidebarClasses = false
+} = Astro.props;
+
+const { total, characters, types, years, months } = facets;
+const Heading = headingLevel;
+---
+
+{sections.map((section) => (
+  <section
+    class:list={[
+      includeSidebarClasses && section === "character" && "character-filter-section",
+      includeSidebarClasses && section === "type" && "type-filter-section"
+    ]}
+  >
+    {section === "character" && (
+      <>
+        <Heading>Character</Heading>
+        <div class="filter-list">
+          <button class="is-active" data-filter="character" data-value="all"><span>All</span><span data-count>({total})</span></button>
+          {characters.map((c) => (
+            <button data-filter="character" data-value={c.key} disabled={c.count === 0}><span>{c.label}</span><span data-count>({c.count})</span></button>
+          ))}
+        </div>
+      </>
+    )}
+    {section === "type" && (
+      <>
+        <Heading>Type</Heading>
+        <div class="filter-list">
+          <button class="is-active" data-filter="type" data-value="all"><span>All</span><span data-count>({total})</span></button>
+          {types.map((t) => (
+            <button data-filter="type" data-value={t.value} disabled={t.count === 0}><span>{t.value}</span><span data-count>({t.count})</span></button>
+          ))}
+        </div>
+        <div class="fanart-toggle-section" aria-label="Include fanart filter">
+          <button class="fanart-toggle is-active" type="button" data-fanart-toggle aria-pressed="true">
+            <span class="fanart-check" aria-hidden="true"></span><span>Include fanart</span>
+          </button>
+          {showDisplayOptions && (
+            <div class="gallery-display-options">
+              <button class="fanart-toggle is-active" type="button" data-display-toggle="squareThumbnails" aria-pressed="true">
+                <span class="fanart-check" aria-hidden="true"></span><span>Square grid</span>
+              </button>
+              <button class="fanart-toggle is-active" type="button" data-display-toggle="showTitles" aria-pressed="true">
+                <span class="fanart-check" aria-hidden="true"></span><span>Show title</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </>
+    )}
+    {section === "year" && (
+      <>
+        <Heading>Year</Heading>
+        <div class="filter-list">
+          <button class="is-active" data-filter="year" data-value="all"><span>All</span><span data-count>({total})</span></button>
+          {years.map((y) => (
+            <button data-filter="year" data-value={y.value} disabled={y.count === 0}><span>{y.value}</span><span data-count>({y.count})</span></button>
+          ))}
+        </div>
+      </>
+    )}
+    {section === "month" && (
+      <>
+        <Heading>Month</Heading>
+        <div class="month-grid">
+          <button class="is-active" data-filter="month" data-value="all"><span>All</span><span data-count>({total})</span></button>
+          {months.map((m) => (
+            <button data-filter="month" data-value={m.value} disabled={m.count === 0}><span>{m.label}</span><span data-count>({m.count})</span></button>
+          ))}
+        </div>
+      </>
+    )}
+  </section>
+))}

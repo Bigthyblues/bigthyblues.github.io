@@ -1,0 +1,45 @@
+---
+import type { FilterFacets } from "../lib/posts";
+import FilterSections from "./FilterSections.astro";
+
+interface Props {
+  facets: FilterFacets;
+  mode: "left" | "right" | "mobile";
+  ariaLabel?: string;
+  showDisplayOptions?: boolean;
+}
+
+const { facets, mode, ariaLabel = "Filters", showDisplayOptions = false } = Astro.props;
+---
+
+{mode === "mobile" ? (
+  <div class="mobile-filter-modal" data-mobile-filter-modal hidden>
+    <div class="mobile-filter-panel" role="dialog" aria-modal="true" aria-label={ariaLabel}>
+      <div class="mobile-filter-head">
+        <h2>Filter</h2>
+        <button class="mobile-filter-close" type="button" data-mobile-filter-close aria-label="Close filters">X</button>
+      </div>
+      <div class="mobile-filter-body">
+        <FilterSections
+          facets={facets}
+          sections={["character", "type", "year", "month"]}
+          headingLevel="h3"
+          showDisplayOptions={showDisplayOptions}
+        />
+      </div>
+    </div>
+  </div>
+) : (
+  <aside
+    class:list={["posts-sidebar", mode === "left" ? "posts-sidebar-left" : "posts-sidebar-right"]}
+    aria-label={mode === "right" ? "Archive filters" : ariaLabel}
+  >
+    <FilterSections
+      facets={facets}
+      sections={mode === "left" ? ["character", "type"] : ["year", "month"]}
+      headingLevel="h2"
+      showDisplayOptions={showDisplayOptions}
+      includeSidebarClasses
+    />
+  </aside>
+)}

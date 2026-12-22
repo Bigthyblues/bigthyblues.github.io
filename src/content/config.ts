@@ -22,33 +22,30 @@ const posts = defineCollection({
   })
 });
 
-const test = defineCollection({
+const questions = defineCollection({
   type: "content",
-  schema: posts.schema
+  schema: z.object({
+    title: z.string(),
+    author: z.string().default("Anonymous"),
+    date: z.date(),
+    number: z.number().int().positive(),
+    image: z.string().optional(),
+    images: z.array(z.string()).optional(),
+    draft: z.boolean().default(false)
+  }).passthrough()
 });
 
 const loosePageContent = defineCollection({
   type: "content",
   schema: z.object({
-    title: z.string().optional()
+    title: z.string().optional(),
+    description: z.string().optional()
   }).passthrough()
 });
 
 export const collections = {
   posts,
-  questions: defineCollection({
-    type: "content",
-    schema: z.object({
-      title: z.string(),
-      author: z.string().default("Anonymous"),
-      date: z.date(),
-      number: z.number().int().positive(),
-      image: z.string().optional(),
-      images: z.array(z.string()).optional(),
-      draft: z.boolean().default(false)
-    }).passthrough()
-  }),
-  test,
+  questions,
   about: loosePageContent,
   characters: loosePageContent,
   world: loosePageContent

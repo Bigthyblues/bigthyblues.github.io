@@ -1,0 +1,34 @@
+---
+export interface CharacterModalData {
+  name: string;
+  group: string;
+  color: string;
+  quote: string;
+  ref: string;
+  profileHtml: string;
+}
+
+interface Props {
+  characters: CharacterModalData[];
+}
+
+const { characters } = Astro.props;
+---
+
+<div class="character-modal" data-character-modal hidden>
+  <div class="character-modal-panel" role="dialog" aria-modal="true" aria-labelledby="character-modal-title">
+    <header class="character-modal-head">
+      <h2 id="character-modal-title" data-character-title></h2>
+      <button class="character-modal-close" type="button" data-character-close aria-label="Close character details">X</button>
+    </header>
+    <figure class="character-modal-ref">
+      <img data-character-ref alt="" loading="eager" fetchpriority="high" decoding="async" />
+    </figure>
+    <section class="character-modal-summary">
+      <p data-character-quote></p>
+    </section>
+    <section class="character-modal-profile" aria-label="Character profile" data-character-profile></section>
+  </div>
+</div>
+
+<script is:inline type="application/json" id="characters-data" set:html={JSON.stringify(characters)} />

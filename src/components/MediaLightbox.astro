@@ -1,0 +1,19 @@
+---
+interface Props {
+  mode: "image" | "media";
+}
+
+const { mode } = Astro.props;
+---
+
+{mode === "image" ? (
+  <div class="image-lightbox" data-lightbox hidden>
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close image">X</button>
+    <img data-lightbox-preview alt="" data-image-component="manual" />
+  </div>
+) : (
+  <div class="media-lightbox" data-media-lightbox hidden>
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close media">X</button>
+    <div class="media-lightbox-stage" data-media-stage></div>
+  </div>
+)}

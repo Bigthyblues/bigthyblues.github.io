@@ -1,24 +1,25 @@
+/* ==========================================================================
+   Home Page Stage, Navigation & Socials
+   ========================================================================== */
+
 body:has(.home-page) {
   background-color: rgba(84, 116, 255, 0.61);
   overflow-x: hidden;
 }
 
-/* Home page rebuilt with the newer button set. */
-
 .home-page {
-  --stage-width: 1120px;
-  --stage-height: 508px;
-  --banner-left: 170px;
-  --banner-top: -42px;
-  --banner-width: 836px;
-  --blues-left: -70px;
-  --blues-top: 39px;
-  --blues-width: 451px;
-  --fizz-left: 798px;
-  --fizz-top: -73px;
-  --fizz-width: 374px;
+  --stage-w: 1120;
+  --stage-h: 508;
+  --banner-left: 170;
+  --banner-top: -42;
+  --banner-width: 836;
+  --blues-left: -70;
+  --blues-top: 39;
+  --blues-width: 451;
+  --fizz-left: 798;
+  --fizz-top: -73;
+  --fizz-width: 374;
   --stage-viewport-width: 96vw;
-  --stage-scale: 1;
   --buttons-width: min(1140px, 96vw);
   --buttons-columns: repeat(6, minmax(0, 1fr));
   --buttons-gap: clamp(12px, 2vw, 22px);
@@ -33,32 +34,28 @@ body:has(.home-page) {
   overflow-x: hidden;
 }
 
+/* Pure-CSS aspect-ratio scaling prevents any first-paint flash before JS loads. */
 .home-hero {
   position: relative;
-  width: min(var(--stage-width), var(--stage-viewport-width));
-  height: var(--stage-rendered-height, var(--stage-height));
-  display: block;
+  width: min(calc(var(--stage-w) * 1px), var(--stage-viewport-width));
+  aspect-ratio: var(--stage-w) / var(--stage-h);
   overflow: visible;
 }
 
 .home-stage-inner {
   position: absolute;
-  left: 50%;
-  top: 0;
-  width: var(--stage-width);
-  height: var(--stage-height);
-  transform: translateX(-50%) scale(var(--stage-scale));
-  transform-origin: top center;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .home-banner {
   position: absolute;
   z-index: 1;
-  left: var(--banner-left);
-  top: var(--banner-top);
-  width: var(--banner-width);
+  left: calc(var(--banner-left) / var(--stage-w) * 100%);
+  top: calc(var(--banner-top) / var(--stage-h) * 100%);
+  width: calc(var(--banner-width) / var(--stage-w) * 100%);
   height: auto;
-  image-rendering: auto;
 }
 
 .home-character {
@@ -77,19 +74,18 @@ body:has(.home-page) {
   display: block;
   width: 100%;
   height: auto;
-  image-rendering: auto;
 }
 
 .home-character-blues {
-  width: var(--blues-width);
-  left: var(--blues-left);
-  top: var(--blues-top);
+  width: calc(var(--blues-width) / var(--stage-w) * 100%);
+  left: calc(var(--blues-left) / var(--stage-w) * 100%);
+  top: calc(var(--blues-top) / var(--stage-h) * 100%);
 }
 
 .home-character-fizz {
-  width: var(--fizz-width);
-  left: var(--fizz-left);
-  top: var(--fizz-top);
+  width: calc(var(--fizz-width) / var(--stage-w) * 100%);
+  left: calc(var(--fizz-left) / var(--stage-w) * 100%);
+  top: calc(var(--fizz-top) / var(--stage-h) * 100%);
 }
 
 .home-nav-buttons {
@@ -106,6 +102,7 @@ body:has(.home-page) {
 
 .home-nav-button {
   position: relative;
+  grid-column: span 2;
   display: grid;
   min-width: 0;
   width: 100%;
@@ -136,10 +133,6 @@ body:has(.home-page) {
   user-select: none;
 }
 
-.home-nav-button {
-  grid-column: span 2;
-}
-
 .home-nav-button:hover,
 .home-nav-button:focus-visible {
   transform: scale(1.04);
@@ -152,7 +145,6 @@ body:has(.home-page) {
   gap: 12px;
   width: min(760px, 92vw);
   padding-top: clamp(2px, 0.6vw, 8px);
-  border-top: 0;
 }
 
 .home-footer .copyright-line {
@@ -193,12 +185,7 @@ body:has(.home-page) {
   outline: 0;
 }
 
-/*
- * Portrait layouts use one flex alignment axis. This keeps the hero, button
- * stack, copyright, and social links on the same visual center line without
- * allowing the oversized, scaled stage artwork to affect grid track sizing.
- */
-
+/* Portrait axis alignment (<= 900px) */
 @media (max-width: 900px) {
   .home-page {
     display: flex;
@@ -208,12 +195,7 @@ body:has(.home-page) {
   }
 
   .home-hero,
-.home-nav-buttons {
-    flex: 0 0 auto;
-    align-self: center;
-    margin-inline: auto;
-  }
-
+  .home-nav-buttons,
   .home-footer {
     flex: 0 0 auto;
     align-self: center;
@@ -221,28 +203,21 @@ body:has(.home-page) {
   }
 }
 
-/*
- * Compact notebook: 992px - 1440px, plus short 1441px - 1600px viewports.
- *
- * Keep this beside the other home-page breakpoints so its overrides remain
- * visible in cascade order. The width cap prevents short desktop monitors
- * from accidentally receiving the notebook layout.
- */
-
+/* Compact notebooks: 992px-1440px & short 1441px-1600px viewports */
 @media (min-width: 992px) and (max-width: 1440px),
   (min-width: 1441px) and (max-width: 1600px) and (max-height: 900px) {
   .home-page {
-    --stage-width: 980px;
-    --stage-height: 400px;
-    --banner-left: 160px;
-    --banner-top: -55px;
-    --banner-width: 700px;
-    --blues-left: -50px;
-    --blues-top: 17px;
-    --blues-width: 390px;
-    --fizz-left: 680px;
-    --fizz-top: -73px;
-    --fizz-width: 320px;
+    --stage-w: 980;
+    --stage-h: 400;
+    --banner-left: 160;
+    --banner-top: -55;
+    --banner-width: 700;
+    --blues-left: -50;
+    --blues-top: 17;
+    --blues-width: 390;
+    --fizz-left: 680;
+    --fizz-top: -73;
+    --fizz-width: 320;
     --buttons-width: min(860px, 90vw);
     --buttons-columns: repeat(6, minmax(0, 1fr));
     --buttons-gap: 12px;
@@ -271,8 +246,7 @@ body:has(.home-page) {
   }
 }
 
-/* Tablets share a stable two-column navigation across both art directions. */
-
+/* Tablets: 768px-991px */
 @media (min-width: 768px) and (max-width: 991px) {
   .home-page {
     --buttons-width: min(700px, 88vw);
@@ -283,7 +257,6 @@ body:has(.home-page) {
 
   .home-nav-button {
     grid-column: auto;
-    width: 100%;
   }
 
   .home-footer {
@@ -297,39 +270,37 @@ body:has(.home-page) {
   }
 }
 
-/* Wide tablets and very small desktop windows: 901px - 991px. */
-
+/* Wide tablets / small desktop: 901px-991px */
 @media (min-width: 901px) and (max-width: 991px) {
   .home-page {
-    --stage-width: 760px;
-    --stage-height: 360px;
+    --stage-w: 760;
+    --stage-h: 360;
     --banner-left: 0;
-    --banner-top: -34px;
-    --banner-width: 760px;
-    --blues-left: -100px;
-    --blues-top: 34px;
-    --blues-width: 310px;
-    --fizz-left: 560px;
-    --fizz-top: -20px;
-    --fizz-width: 260px;
+    --banner-top: -34;
+    --banner-width: 760;
+    --blues-left: -100;
+    --blues-top: 34;
+    --blues-width: 310;
+    --fizz-left: 560;
+    --fizz-top: -20;
+    --fizz-width: 260;
   }
 }
 
-/* Portrait tablets: 768px - 900px. */
-
+/* Portrait tablets: 768px-900px */
 @media (min-width: 768px) and (max-width: 900px) {
   .home-page {
-    --stage-width: 650px;
-    --stage-height: 240px;
-    --banner-left: 32px;
-    --banner-top: -65px;
-    --banner-width: 585px;
-    --blues-left: 260px;
-    --blues-top: -60px;
-    --blues-width: 228px;
-    --fizz-left: 430px;
-    --fizz-top: -43px;
-    --fizz-width: 195px;
+    --stage-w: 650;
+    --stage-h: 240;
+    --banner-left: 32;
+    --banner-top: -65;
+    --banner-width: 585;
+    --blues-left: 260;
+    --blues-top: -60;
+    --blues-width: 228;
+    --fizz-left: 430;
+    --fizz-top: -43;
+    --fizz-width: 195;
     --stage-viewport-width: 92vw;
     --buttons-width: min(430px, 72vw);
     --buttons-columns: 1fr;
@@ -337,11 +308,9 @@ body:has(.home-page) {
     gap: 14px;
     padding-top: 44px;
   }
-
 }
 
-/* All phones share a single-column navigation and touch-sized social links. */
-
+/* Phones: <= 767px */
 @media (max-width: 767px) {
   .home-page {
     --buttons-columns: 1fr;
@@ -351,7 +320,6 @@ body:has(.home-page) {
 
   .home-nav-button {
     grid-column: auto;
-    width: 100%;
   }
 
   .home-socials a {
@@ -360,21 +328,20 @@ body:has(.home-page) {
   }
 }
 
-/* Landscape phones / large phones: 481px - 767px. */
-
+/* Landscape / large phones: 481px-767px */
 @media (min-width: 481px) and (max-width: 767px) {
   .home-page {
-    --stage-width: 650px;
-    --stage-height: 320px;
-    --banner-left: 13px;
-    --banner-top: -8px;
-    --banner-width: 624px;
-    --blues-left: 260px;
-    --blues-top: -4px;
-    --blues-width: 234px;
-    --fizz-left: 431px;
-    --fizz-top: 4px;
-    --fizz-width: 202px;
+    --stage-w: 650;
+    --stage-h: 320;
+    --banner-left: 13;
+    --banner-top: -8;
+    --banner-width: 624;
+    --blues-left: 260;
+    --blues-top: -4;
+    --blues-width: 234;
+    --fizz-left: 431;
+    --fizz-top: 4;
+    --fizz-width: 202;
     --stage-viewport-width: 94vw;
     --buttons-width: min(390px, 56vw);
     --buttons-gap: 9px;
@@ -382,21 +349,20 @@ body:has(.home-page) {
   }
 }
 
-/* Small phones: <= 480px. */
-
+/* Small phones: <= 480px */
 @media (max-width: 480px) {
   .home-page {
-    --stage-width: 480px;
-    --stage-height: 260px;
-    --banner-left: -24px;
-    --banner-top: -20px;
-    --banner-width: 528px;
-    --blues-left: 198px;
-    --blues-top: 10px;
-    --blues-width: 178px;
-    --fizz-left: 325px;
-    --fizz-top: 15px;
-    --fizz-width: 158px;
+    --stage-w: 480;
+    --stage-h: 260;
+    --banner-left: -24;
+    --banner-top: -20;
+    --banner-width: 528;
+    --blues-left: 198;
+    --blues-top: 10;
+    --blues-width: 178;
+    --fizz-left: 325;
+    --fizz-top: 15;
+    --fizz-width: 158;
     --buttons-width: min(300px, 72vw);
     --buttons-gap: 8px;
     padding-top: 0;

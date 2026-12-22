@@ -1,44 +1,22 @@
+# Build & cache
 node_modules/
 dist/
 .astro/
 .tmp/
 astro-preview.log
-src/pages/editor.astro
-src/pages/manager.astro
 
-# Ziscus / Cloudflare local secrets & cache
+# Local secrets & Cloudflare cache
 .env
 .env.*
 !.env.example
 .wrangler/
 ziscus/.wrangler/
 
-# Local source exports and review-only material
-*.lnk
-tools/reports/
-
-# Draft posts are local review material until published
-src/content/posts/imported-drafts/
-
-# Local-only editor page
-
-# Local archived assets
+# Isolated legacy scripts & local-only drafts
+local-tools/
 local-only/
-
-数据/
-原件/
-
+src/content/posts/imported-drafts/
 dev.bat
 refresh-thumbnails.bat
 review-posts.bat
-.env
-MEDIA_REPLACEMENT_LIST.md
-Untitled
-src/components/Ziscus.astro
-.github/workflows/rebuild-comments.yml
-docs/
-temp/
-src/styles/README.md
-src/styles/editor.css
-QUESTIONS.md
-src/assets/emojis/unicode/README.md
+*.lnk

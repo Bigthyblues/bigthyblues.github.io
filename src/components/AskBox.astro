@@ -91,9 +91,7 @@ const action = configured ? submitUrl!.trim() : "#";
 
     form?.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (form.dataset.configured !== "true") {
-        return;
-      }
+      if (form.dataset.configured !== "true") return;
 
       if (!questionInput?.value.trim()) {
         window.alert("Hmmm... Maybe you forget to write something in the box.");
@@ -115,8 +113,10 @@ const action = configured ? submitUrl!.trim() : "#";
           headers: { Accept: "application/json" },
           body: new FormData(form)
         });
-        const result = await response.json();
-        if (!response.ok || result.ok !== true) throw new Error(result.error || "Your question could not be sent. Please try again.");
+        const result = (await response.json()) as { ok?: boolean; error?: string };
+        if (!response.ok || result.ok !== true) {
+          throw new Error(result.error || "Your question could not be sent. Please try again.");
+        }
         form.hidden = true;
         if (thanks) thanks.hidden = false;
       } catch {
