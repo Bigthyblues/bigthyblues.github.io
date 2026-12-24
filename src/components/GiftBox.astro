@@ -1,0 +1,90 @@
+---
+import { giftColors } from "../lib/gift-colors";
+const endpoint = new URL("/gifts", import.meta.env.PUBLIC_ZISCUS_SUBMIT_URL || "https://ziscus-ask.bigthyblues.workers.dev").href;
+---
+<section class="parcel" data-parcel data-url={endpoint} aria-label="Christmas gift">
+  <header>
+    <strong>Send your gift</strong>
+    <span data-count-gifts aria-live="polite">… gifts</span>
+  </header>
+  <form>
+    <input name="author" maxlength="60" autocomplete="nickname" aria-label="Your name (optional)" placeholder="Your name (optional)" />
+    <textarea name="body" aria-required="true" maxlength="2000" rows="5" aria-label="Christmas message" placeholder="Write a Christmas message..."></textarea>
+    <div class="colors" role="radiogroup" aria-label="Wrapping color">
+      {Object.entries(giftColors).map(([name, color], i) => (
+        <label title={name}>
+          <input type="radio" name="color" value={name} checked={i === 0} aria-label={name} />
+          <span style={{background: color}}></span>
+        </label>
+      ))}
+    </div>
+    <button type="submit">Wrap &amp; send my gift!</button>
+  </form>
+  <div class="thanks" role="status" hidden>Your gift is wrapped!<br/>Thank you for the Christmas wishes!</div>
+  <div role="alert" hidden></div>
+</section>
+<script>
+  import { giftColors, type GiftColor } from "../lib/gift-colors";
+  for (const box of document.querySelectorAll<HTMLElement>("[data-parcel]")) {
+    const local = ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
+    const url = local ? "http://127.0.0.1:8791/gifts" : box.dataset.url!;
+    const form = box.querySelector("form")!;
+    const counter = box.querySelector<HTMLElement>("[data-count-gifts]")!;
+    const error = box.querySelector<HTMLElement>("[role=alert]")!;
+    const button = form.querySelector("button")!;
+    const message = form.querySelector("textarea")!;
+    const paint = () => box.style.setProperty("--wrap",giftColors[new FormData(form).get("color") as GiftColor]);
+    paint();
+    form.addEventListener("change", paint);
+    const count = (n: number) => counter.textContent = n + (n === 1 ? " gift" : " gifts");
+    fetch(url).then(async r => {
+      if (!r.ok) throw Error();
+      const data = await r.json();
+      if (!form.hidden) count(data.count);
+    }).catch(() => { if (!form.hidden) counter.textContent = "— gifts"; });
+    const id = crypto.randomUUID();
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (button.disabled) return;
+      error.hidden = true;
+      if (!message.value.trim()) {
+        window.alert("Hmmm... Maybe you forget to write something in the box.");
+        message.focus();
+        return;
+      }
+      button.disabled = true;
+      const data = new FormData(form);
+      data.set("id",id);
+      try {
+        const response = await fetch(url, {method:"POST",body:data});
+        if (response.status === 429) throw Error("limit");
+        if (!response.ok) throw Error();
+        count((await response.json()).count);
+        form.hidden = true;
+        box.querySelector<HTMLElement>(".thanks")!.hidden = false;
+      } catch (e) {
+        error.textContent = e instanceof Error && e.message === "limit" ? "Too many gifts. Please try again later." : "Couldn't send your gift. Please try again.";
+        error.hidden = false;
+      } finally { button.disabled = false; }
+    });
+  }
+</script>
+<style>
+  .parcel { --wrap:#ff8791; --edge:3px solid var(--line); width:min(100%,420px); margin:20px auto; color:var(--ink); background:var(--wrap); border:var(--edge); box-shadow:4px 4px #3e2a3b30; font-size:clamp(1rem,1.6vw,1.18rem); }
+  header,.colors { display:flex; align-items:center; padding:10px 12px; gap:9px; }
+  header span { margin-left:auto; font-size:.88em; background:#fff9; padding:4px 7px; }
+  input,textarea,button,.thanks,.colors,[role=alert] { font:inherit; color:inherit; border:0; border-top:var(--edge); padding:12px; width:100%; background:color-mix(in srgb,var(--wrap) 54%,white); }
+  input:not([type]),textarea,button { display:block; border-radius:0; }
+  textarea { background:color-mix(in srgb,var(--wrap) 20%,white); resize:vertical; line-height:1.35; }
+  ::placeholder { color:#493643bf; }
+  .colors { justify-content:center; gap:0; padding:6px; }
+  label { position:relative; width:15%; max-width:46px; cursor:pointer; display:grid; place-items:center; height:42px; }
+  label input { position:absolute; inset:0; height:100%; margin:0; opacity:0; cursor:pointer; }
+  label span { width:28px; height:28px; border:2px solid var(--line); text-align:center; line-height:24px; }
+  input:checked + span::after { content:"✓"; font:bold 19px Arial; }
+  input:focus-visible + span { outline:2px solid var(--line); outline-offset:2px; }
+  button { cursor:pointer; background:var(--wrap); font-size:1.18em; }
+  button:hover { filter:brightness(1.08); }
+  button:disabled { opacity:.6; }
+  .thanks { text-align:center; padding:36px 8px; line-height:1.6; }
+</style>

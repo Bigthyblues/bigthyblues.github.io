@@ -1,4 +1,5 @@
 import ziscusWorker from "ziscus/worker";
+import { gifts } from "./gifts";
 
 interface Env {
   DB: D1Database;
@@ -32,6 +33,9 @@ const privateQuestions = async (request: Request, env: Env) => {
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
+    if (path === "/gifts") {
+      return gifts(request, env);
+    }
     if (path === "/") return Response.redirect(home, 302);
     if (path === "/about-ask") return privateQuestions(request, env);
     if (path === "/submit" && request.method === "POST" && request.headers.get("Accept")?.includes("application/json")) {

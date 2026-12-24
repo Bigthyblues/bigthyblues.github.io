@@ -1,5 +1,7 @@
 ---
 import type { PostItem } from "../lib/posts";
+import GiftBox from "./GiftBox.astro";
+import { renderPostBody } from "../lib/markdown";
 
 interface Props {
   post: PostItem;
@@ -7,6 +9,7 @@ interface Props {
 }
 
 const { post, initiallyHidden = false } = Astro.props;
+const marker = /^[ \t]*\[giftbox\][ \t]*\r?$/m.exec(post.body);
 ---
 
 <article
@@ -66,6 +69,12 @@ const { post, initiallyHidden = false } = Astro.props;
   ))}
 
   <div class="post-copy">
-    <div class="post-body" set:html={post.bodyHtml} />
+    {marker ? (
+      <>
+        <div class="post-body" set:html={renderPostBody(post.body.slice(0, marker.index))} />
+        <GiftBox />
+        <div class="post-body" set:html={renderPostBody(post.body.slice(marker.index + marker[0].length))} />
+      </>
+    ) : <div class="post-body" set:html={post.bodyHtml} />}
   </div>
 </article>
