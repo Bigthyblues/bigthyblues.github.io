@@ -372,6 +372,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/fanart/l6qWSUaNwXcDK7muRPAL4IzKyEjsy57XjAhFqdhDmAnP5shQkLsR8HHFY9Cn.png.webp",
   "/img/thumbs/gallery/fanart/mFTsBqRyS5XxsOeiTpDEreBnWPk7atET9EyPsVQm1jhBAF6GOdUvwzDyxR90.png.webp",
   "/img/thumbs/gallery/fanart/rST4BPJF3XIF1658MPTfpCPR7jF8aWXJN5WLjic6yDRniHYWzQOOq46wGFrX.jpg.webp",
+  "/img/thumbs/gallery/fanart/snowman_blues.jpg.webp",
   "/img/thumbs/gallery/fanart/undefined - Imgur.png.webp",
   "/img/thumbs/gallery/fanart/xaMzTWKluYLBSAoJZXbLdAvTPA6HLuh1WInAHbnIQpniVHdlKbVp1tmg5iEq.png.webp",
   "/img/thumbs/gallery/fazerstyles.png.webp",
@@ -1122,6 +1123,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/jollytie.png.webp",
   "/img/thumbs/gallery/mandg.png.webp",
   "/img/thumbs/gallery/meltingblues.png.webp",
+  "/img/thumbs/gallery/merrychristmas2026.png.webp",
   "/img/thumbs/gallery/mixedoutfit.png.webp",
   "/img/thumbs/gallery/musicsharing.png.webp",
   "/img/thumbs/gallery/musictogether.png.webp",
@@ -1149,4 +1151,4 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/winterwoof.png.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "my102grr.z69";
+export const galleryThumbnailVersion = "my31iv3s";
