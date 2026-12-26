@@ -230,6 +230,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/fanart/bafkreiduai6hsmoweldonl4kweemvezkxzvsx5f5fg5eapspywegqi7dca.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreie6jvyxcsge5rwileeq5aq5uwjrnek6j3oscehvwl7ejovwe2jjr4.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreiehrbsohfuyhg336f4itmdqbzd7gcykwfiwamxz6doypa6ij3qixe.png.webp",
+  "/img/thumbs/gallery/fanart/bafkreielkwgd555afvqjw2gx6ji73xxc4xuxqux34bjcfinsl7uiq2h3g4.png.webp",
   "/img/thumbs/gallery/fanart/bafkreieofgo5g5plkang5jggfmfx25u4na53ttjl7pfyc2mbduswrpjzwmb.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreiff7p4jbhwsj3fvahu7xtlot4265f4cd5eaykn75fkj7wjswgghsm.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreifhfpxgnyge6wgxgdtws5uhncl7paptu2t3ygdprck6zewf3a6kem.png.webp",
@@ -246,6 +247,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/fanart/bafkreihdwecgtwcbomj6ncuz6w7hrrpxy3bi32aien4rktjrgg5245ij2qb.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreihiw6bw5cnnkipaxpaemkgocfhnz4vp33wxsx2uqrkr6nmsmr7bze.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreihunapttz4gsv7a3dgksndz6b4r4lu26uswyfrmfwukatktebhzx4.png.webp",
+  "/img/thumbs/gallery/fanart/bafkreihusi46ldzfyexomyrzco5stdktldhogt7snl23ukavgasza3ryim.png.webp",
   "/img/thumbs/gallery/fanart/bafkreihx2k7man4n427fcew767pg7ynarurrvfe55jcbj4c6qbkykccfpy.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreihzi524jjr6iqrtclnax6wabulyubrkpq4ysas6awpkrngthiyj6u.jpg.webp",
   "/img/thumbs/gallery/fanart/blue_fizzfurrycommission.png.webp",
@@ -372,7 +374,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/fanart/l6qWSUaNwXcDK7muRPAL4IzKyEjsy57XjAhFqdhDmAnP5shQkLsR8HHFY9Cn.png.webp",
   "/img/thumbs/gallery/fanart/mFTsBqRyS5XxsOeiTpDEreBnWPk7atET9EyPsVQm1jhBAF6GOdUvwzDyxR90.png.webp",
   "/img/thumbs/gallery/fanart/rST4BPJF3XIF1658MPTfpCPR7jF8aWXJN5WLjic6yDRniHYWzQOOq46wGFrX.jpg.webp",
-  "/img/thumbs/gallery/fanart/snowman_blues.jpg.webp",
+  "/img/thumbs/gallery/fanart/snowman_blues_2.jpg.webp",
   "/img/thumbs/gallery/fanart/undefined - Imgur.png.webp",
   "/img/thumbs/gallery/fanart/xaMzTWKluYLBSAoJZXbLdAvTPA6HLuh1WInAHbnIQpniVHdlKbVp1tmg5iEq.png.webp",
   "/img/thumbs/gallery/fazerstyles.png.webp",
@@ -1142,6 +1144,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/specialdoodle.png.webp",
   "/img/thumbs/gallery/summerparty.png.webp",
   "/img/thumbs/gallery/swapoutfit2.png.webp",
+  "/img/thumbs/gallery/thanksforgifts.png.webp",
   "/img/thumbs/gallery/thanksgiving2026.png.webp",
   "/img/thumbs/gallery/tieguys.png.webp",
   "/img/thumbs/gallery/tietypes.png.webp",
@@ -1151,4 +1154,4 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/winterwoof.png.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "my31iv3s";
+export const galleryThumbnailVersion = "my4o67kb";
