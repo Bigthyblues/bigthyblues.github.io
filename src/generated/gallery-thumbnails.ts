@@ -10,6 +10,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/2023/headphones problems.png.webp",
   "/img/thumbs/gallery/2023/hello2024.png.webp",
   "/img/thumbs/gallery/2Blues.png.webp",
+  "/img/thumbs/gallery/2flyers.png.webp",
   "/img/thumbs/gallery/2mish.png.webp",
   "/img/thumbs/gallery/AF26/4CPchEPJWVIxwaQMVtXjHd6ui3xLW823heK6ukGNNxmLyRzP671WPQqxPrhg.jpg.webp",
   "/img/thumbs/gallery/AF26/4M2KTfoN4uvXUyRIrte5tuVGJfSXytNZgScA852G8XjY8JaoUnKnDZAqskZX.png.webp",
@@ -1155,4 +1156,4 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/winterwoof.png.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "my72sdo1";
+export const galleryThumbnailVersion = "my9t9uq2";
