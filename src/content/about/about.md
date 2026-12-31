@@ -144,7 +144,7 @@ From then on, every portal door at Traveller Hub will greet you with the same me
 
 **SFW fanart of my OCs is always welcome!** Please respect their designs and personalities, and **don't use them for NSFW, suggestive, fetish, or political content.**
 
-- You're welcome to create blocky/cartoon OCs **inspired by my style and designs**, but please don't copy my art ideas or stories.
+- Feel free to **make blocky/cartoon OCs based on my style and designs**, but please **don't recreate my art, poses, or storylines with your own OCs.**
 - **Do not repost** my art without permission and credit (uploading **gift art** from me to your Toyhouse or website with credit is fine!).
 - You're free to use my gift art as your **avatar or banner** — **it's always appreciated!**
 - **No commercial use** — do not use my art or characters for profit.
