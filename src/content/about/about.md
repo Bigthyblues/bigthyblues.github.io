@@ -37,6 +37,7 @@ I hope you enjoy my doodles, and you're always welcome to say hello!
 - Art trades: **Trusted friends only** (unless announced otherwise)
 - Fanart: **SFW only**
 - Commercial & AI use: **Not allowed**
+- [color=mish]Discord:[/color] **Close friends only** (please don't ask)
 
 Please respect my boundaries and remember that **I draw for fun!**
 
@@ -74,7 +75,7 @@ I love drawing silly, cute things — **here's what I do and don't draw:**
 
 - **NSFW, suggestive, fetish, or political content.**
 - **Third-party IPs / franchises** (like Pokémon or Nintendo) and related fan characters.
-- Characters from **big-name artists** (like Kékéflipnote) or people I don't personally know and trust.
+- Characters from **big-name / extremely famous artists** (like Kékéflipnote), or **creators I don't personally know and trust** — including detached or consistently unresponsive artists.
 
 ## My creative routine
 
@@ -94,7 +95,7 @@ You can also find me on a few other platforms, though **this website is the main
 
 ## The future of Voxel World
 
-**Voxel World is my original universe. **It is home to blocky characters who welcome visitors from many different cartoon dimensions.
+**Voxel World is my original universe. ** It is home to blocky characters who welcome visitors from many different cartoon dimensions.
 
 Everyone brings their own habits, personalities, and cultures, so everyday life often becomes an adventure filled with funny misunderstandings, unexpected friendships, and new stories.
 
@@ -108,7 +109,11 @@ I hope to build out the whole of Voxel World and turn it into a real series call
 
 ### Following
 
-I'm **selective about who I follow** — I look for **trustworthy, respectful, and supportive** people I genuinely want to stay connected with. I usually skip extremely famous artists and official accounts, and **if you unfollow me, I'll unfollow back once I notice.**
+I'm **selective about who I follow** — I look for **trustworthy, respectful, and supportive** people I genuinely want to stay connected with. 
+
+**I'm under no obligation to follow people I only know through my friends.**
+
+I usually skip extremely famous artists and official accounts, and **if you unfollow me, I'll unfollow back once I notice.**
 
 ### Art trades
 
