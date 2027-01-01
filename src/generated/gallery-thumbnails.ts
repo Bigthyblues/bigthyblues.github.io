@@ -9,6 +9,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/2023/cannot go beach.png.webp",
   "/img/thumbs/gallery/2023/headphones problems.png.webp",
   "/img/thumbs/gallery/2023/hello2024.png.webp",
+  "/img/thumbs/gallery/2027happynewyear.png.webp",
   "/img/thumbs/gallery/2Blues.png.webp",
   "/img/thumbs/gallery/2flyers.png.webp",
   "/img/thumbs/gallery/2mish.png.webp",
@@ -185,6 +186,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/fanart/HZ8MbdHWYAAnk-D.jpg.webp",
   "/img/thumbs/gallery/fanart/HZq-mpaXsAAoV20.jpg.webp",
   "/img/thumbs/gallery/fanart/HZq-mpbW4AAFZAU.jpg.webp",
+  "/img/thumbs/gallery/fanart/Ha2HjtwXEAAhcAD.png.webp",
   "/img/thumbs/gallery/fanart/I7T3vKhe17j1hXQ9rKSXrJTtdxYr4VfrcAUJN4nPgp458LqhKzEhJQEq6IX1.png.webp",
   "/img/thumbs/gallery/fanart/JMvIn1v4oDUIvw9HYyPxxHuHSGb9fi89JkmQh94ex9wTJ5R9Suac53jSNrnk.png.webp",
   "/img/thumbs/gallery/fanart/LA1Vpo7AuMebDVXDZpYkVYKBQCqcHTzO3abJDjVcBph3LthwmhGN5R2nkGe8.jpeg.webp",
@@ -203,6 +205,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/fanart/as48HcQQ86FhOwehE4MBN2SIEqmq6c8wtdCjI7LAhrnhSrXYe8vw1PITWTjc.png.webp",
   "/img/thumbs/gallery/fanart/bafkreia6iermsknaoyme6zbv7ljyoukzgdu4isvijk3glowcjpucfzdbcu.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreiacynwwiva6gscwrjcfgcnmjol3eeokzvjjlhnh4tb6pbrehh4lw4.png.webp",
+  "/img/thumbs/gallery/fanart/bafkreiahvmc3jmltpwzzvtlvxo3algoltgc4ywqhh77nvh5x5nemnlufx4.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreialxrq2ven3gl6ndn7d4nhq2lis4z6cg253xwlhq56s7b4us4agv4.jpg.webp",
   "/img/thumbs/gallery/fanart/bafkreiank2l5pu6gyqolcdh2j36uiiubzcszmkvnccqd4qpm63gsdj5c3a.png.webp",
   "/img/thumbs/gallery/fanart/bafkreiay65ltmcpuqtmhn2nnp7omwkqz5jgqxvi2xghd6rmfaaidmo7uia.jpg.webp",
@@ -376,6 +379,7 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/fanart/mFTsBqRyS5XxsOeiTpDEreBnWPk7atET9EyPsVQm1jhBAF6GOdUvwzDyxR90.png.webp",
   "/img/thumbs/gallery/fanart/rST4BPJF3XIF1658MPTfpCPR7jF8aWXJN5WLjic6yDRniHYWzQOOq46wGFrX.jpg.webp",
   "/img/thumbs/gallery/fanart/snowman_blues_2.jpg.webp",
+  "/img/thumbs/gallery/fanart/sr9871_blues_by_sr9871thecat_dnm8ur1-fullview.jpg.webp",
   "/img/thumbs/gallery/fanart/undefined - Imgur.png.webp",
   "/img/thumbs/gallery/fanart/xaMzTWKluYLBSAoJZXbLdAvTPA6HLuh1WInAHbnIQpniVHdlKbVp1tmg5iEq.png.webp",
   "/img/thumbs/gallery/fazerstyles.png.webp",
@@ -1157,4 +1161,4 @@ export const galleryThumbnails = new Set<string>([
   "/img/thumbs/gallery/winterwoof.png.webp",
   "/img/thumbs/gallery/zippy old.jpg.webp"
 ]);
-export const galleryThumbnailVersion = "myah0xvv";
+export const galleryThumbnailVersion = "myd7uqlc";
